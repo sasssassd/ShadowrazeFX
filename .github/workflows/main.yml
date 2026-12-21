@@ -1,0 +1,37 @@
+name: Build ShadowrazeFX VST3
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build VST3 & Standalone
+        run: cmake --build build --config Release --target ShadowrazeFX_VST3 ShadowrazeFX_Standalone
+      - name: Upload Windows VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShadowrazeFX-Windows-VST3
+          path: build/ShadowrazeFX_artefacts/Release/VST3/ShadowrazeFX.vst3
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build VST3 & AU
+        run: cmake --build build --config Release --target ShadowrazeFX_VST3 ShadowrazeFX_AU
+      - name: Upload macOS VST3 & AU
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShadowrazeFX-macOS-Plugins
+          path: |
+            build/ShadowrazeFX_artefacts/Release/VST3/ShadowrazeFX.vst3
+            build/ShadowrazeFX_artefacts/Release/AU/ShadowrazeFX.component
