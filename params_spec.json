@@ -1,0 +1,13 @@
+{
+  "plugin_name": "ShadowrazeFX",
+  "version": "1.0.0",
+  "parameters": [
+    {"id": "macro_1000_7", "name": "1000-7 (Macro)", "type": "float", "min": 0.0, "max": 100.0, "default": 35.0, "unit": "%", "group": "Macro"},
+    {"id": "raze_drive", "name": "Raze (Drive)", "type": "float", "min": 0.0, "max": 100.0, "default": 40.0, "unit": "%", "group": "Distortion"},
+    {"id": "raze_tone", "name": "Raze (Tone)", "type": "float", "min": 400.0, "max": 18000.0, "default": 12000.0, "unit": "Hz", "group": "Distortion"},
+    {"id": "bkb_squash", "name": "BKB (Squash)", "type": "float", "min": 0.0, "max": 100.0, "default": 30.0, "unit": "%", "group": "Dynamics"},
+    {"id": "ghoul_space", "name": "Ghoul (Space)", "type": "float", "min": 0.0, "max": 100.0, "default": 20.0, "unit": "%", "group": "Space"},
+    {"id": "output_gain", "name": "Soul (Out)", "type": "float", "min": -24.0, "max": 12.0, "default": 0.0, "unit": "dB", "group": "Output"},
+    {"id": "bkb_limiter", "name": "BKB Limiter", "type": "bool", "default": true, "group": "Dynamics"}
+  ]
+}
